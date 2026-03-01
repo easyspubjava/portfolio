@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>박은종 | 전문 IT 강사 · Do it! 자바 저자</title>
+  <meta name="description" content="개발 실무 10년, 강의 15년+ — 비전공자도 이해하는 자바 명강의 & AI 교육. Do it! 자바 프로그래밍 입문 저자, 서울대 AI·최적화 석사 박은종" />
+  <meta property="og:title" content="박은종 — 전문 IT 강사 · AI 교육" />
+  <meta property="og:description" content="개발 실무 10년, 강의 15년+. Do it! 자바 저자. 서울대 AI·최적화 석사. 인프런 수강생 20,000+" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;600;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <noscript><style>.reveal{opacity:1!important;transform:none!important;}</style></noscript>
+  <style>
+    :root {
+      --sand: #F4F6F9;
+      --sand-deep: #E8ECF1;
+      --ink: #1A1F2E;
+      --ink-soft: #2E3444;
+      --ink-muted: #6B7280;
+      --ink-faint: #9CA3AF;
+      --terracotta: #2563EB;
+      --terracotta-light: #4F86F7;
+      --terracotta-glow: rgba(37,99,235,0.08);
+      --forest: #3B5BDB;
+      --cream: #F8FAFC;
+      --white: #FFFFFF;
+      --border: #DEE2E9;
+      --border-light: #EDF0F5;
+      --font-serif: 'DM Serif Display', Georgia, serif;
+      --font-sans: 'Outfit', 'Noto Sans KR', sans-serif;
+      --font-kr: 'Noto Sans KR', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+      --max-w: 1140px;
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body { font-family: var(--font-kr); color: var(--ink); background: var(--sand); line-height: 1.75; -webkit-font-smoothing: antialiased; }
+    ::selection { background: var(--terracotta); color: var(--cream); }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    .wrap { max-width: var(--max-w); margin: 0 auto; padding: 0 32px; }
+
+    /* NAV */
+    .topbar { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 20px 0; transition: all 0.4s ease; }
+    .topbar.scrolled { background: rgba(248,245,240,0.95); backdrop-filter: blur(16px) saturate(1.6); box-shadow: 0 1px 0 var(--border); padding: 14px 0; }
+    .topbar-inner { max-width: var(--max-w); margin: 0 auto; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; }
+    .topbar-brand { font-family: var(--font-serif); font-size: 22px; color: var(--ink); }
+    .topbar-brand span { color: var(--terracotta); }
+    .topbar-nav { display: flex; gap: 28px; list-style: none; }
+    .topbar-nav a { font-family: var(--font-sans); font-size: 13px; font-weight: 500; color: var(--ink-muted); transition: color 0.3s; }
+    .topbar-nav a:hover { color: var(--ink); }
+    .topbar-cta { font-family: var(--font-sans); font-size: 13px; font-weight: 600; background: var(--terracotta); color: var(--cream); border: none; padding: 10px 24px; border-radius: 100px; cursor: pointer; transition: all 0.3s; }
+    .topbar-cta:hover { background: var(--terracotta-light); transform: translateY(-1px); }
+
+    /* HERO */
+    .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; }
+    .hero-left { background: var(--ink); color: var(--cream); display: flex; align-items: center; padding: 120px 60px 80px 0; }
+    .hero-left-inner { max-width: 520px; margin-left: auto; padding-left: 32px; }
+    .hero-eyebrow { font-family: var(--font-mono); font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--terracotta-light); margin-bottom: 24px; display: flex; align-items: center; gap: 10px; }
+    .hero-eyebrow::before { content: ''; width: 28px; height: 1.5px; background: var(--terracotta-light); }
+    .hero-heading { font-family: var(--font-serif); font-size: clamp(40px, 4.5vw, 64px); font-weight: 400; line-height: 1.15; letter-spacing: -0.5px; margin-bottom: 28px; }
+    .hero-heading em { font-style: italic; color: var(--terracotta-light); }
+    .hero-body { font-size: 15px; line-height: 1.9; color: rgba(255,252,247,0.7); margin-bottom: 40px; }
+    .hero-body strong { color: var(--cream); font-weight: 600; }
+    .hero-actions { display: flex; gap: 12px; }
+    .btn-hero { font-family: var(--font-sans); font-size: 14px; font-weight: 600; padding: 14px 32px; border-radius: 100px; border: none; cursor: pointer; transition: all 0.3s; }
+    .btn-hero-primary { background: var(--terracotta); color: var(--cream); }
+    .btn-hero-primary:hover { background: var(--terracotta-light); }
+    .btn-hero-outline { background: transparent; color: var(--cream); border: 1.5px solid rgba(255,252,247,0.25); }
+    .btn-hero-outline:hover { border-color: var(--cream); }
+    .hero-right { background: var(--sand); display: flex; align-items: center; padding: 120px 0 80px 60px; }
+    .hero-right-inner { max-width: 460px; padding-right: 32px; }
+    .hero-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+    .hero-stat { padding: 28px 24px; background: var(--white); border-radius: var(--radius); border: 1px solid var(--border-light); transition: all 0.3s; }
+    .hero-stat:hover { border-color: var(--terracotta); transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,0,0,0.05); }
+    .hero-stat-number { font-family: var(--font-serif); font-size: 36px; color: var(--ink); line-height: 1; margin-bottom: 6px; }
+    .hero-stat-label { font-family: var(--font-sans); font-size: 12px; font-weight: 500; color: var(--ink-muted); }
+    .hero-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
+    .hero-badge { font-family: var(--font-sans); font-size: 12px; font-weight: 500; padding: 7px 16px; border-radius: 100px; background: var(--terracotta-glow); color: var(--terracotta); border: 1px solid rgba(37,99,235,0.15); }
+
+    /* SECTION COMMON */
+    .section { padding: 100px 0; }
+    .section--cream { background: var(--cream); }
+    .section--ink { background: var(--ink); color: var(--cream); }
+    .section-eyebrow { font-family: var(--font-mono); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--terracotta); margin-bottom: 12px; }
+    .section-heading { font-family: var(--font-serif); font-size: clamp(28px, 3.2vw, 42px); font-weight: 400; line-height: 1.2; margin-bottom: 16px; }
+    .section--ink .section-heading { color: var(--cream); }
+    .section-desc { font-size: 15px; color: var(--ink-muted); max-width: 520px; line-height: 1.8; }
+    .section--ink .section-desc { color: rgba(255,252,247,0.6); }
+    .section-header { margin-bottom: 56px; }
+
+    /* EXPERTISE */
+    .expertise-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .exp-card { background: var(--white); border-radius: var(--radius); padding: 36px 32px; border: 1px solid var(--border-light); transition: all 0.35s; position: relative; overflow: hidden; }
+    .exp-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: var(--terracotta); transform: scaleX(0); transition: transform 0.35s; }
+    .exp-card:hover { border-color: var(--terracotta); box-shadow: 0 12px 40px rgba(0,0,0,0.06); }
+    .exp-card:hover::after { transform: scaleX(1); }
+    .exp-icon { width: 48px; height: 48px; border-radius: var(--radius-sm); background: var(--terracotta-glow); display: flex; align-items: center; justify-content: center; font-size: 22px; margin-bottom: 20px; }
+    .exp-name { font-family: var(--font-sans); font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+    .exp-desc { font-size: 14px; color: var(--ink-muted); line-height: 1.7; margin-bottom: 16px; }
+    .exp-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .exp-tag { font-family: var(--font-mono); font-size: 10px; padding: 4px 10px; border-radius: 4px; background: var(--sand); color: var(--ink-soft); }
+
+    /* COURSES */
+    .courses-tabs { display: flex; gap: 6px; margin-bottom: 36px; flex-wrap: wrap; }
+    .tab-btn { font-family: var(--font-sans); font-size: 13px; font-weight: 500; padding: 8px 20px; border-radius: 100px; border: 1.5px solid var(--border); background: transparent; color: var(--ink-muted); cursor: pointer; transition: all 0.25s; }
+    .tab-btn.active, .tab-btn:hover { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+    .courses-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .course-card { background: var(--sand); border-radius: var(--radius); padding: 32px 28px; transition: all 0.35s; border: 1px solid transparent; }
+    .course-card:hover { background: var(--white); border-color: var(--border); transform: translateY(-4px); box-shadow: 0 16px 48px rgba(0,0,0,0.06); }
+    .course-type { font-family: var(--font-mono); font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--terracotta); margin-bottom: 12px; font-weight: 500; }
+    .course-title { font-family: var(--font-sans); font-size: 16px; font-weight: 700; line-height: 1.5; margin-bottom: 10px; }
+    .course-desc { font-size: 13px; color: var(--ink-muted); line-height: 1.7; margin-bottom: 16px; }
+    .course-badge { display: inline-block; font-family: var(--font-sans); font-size: 11px; font-weight: 600; padding: 5px 14px; border-radius: 100px; background: var(--ink); color: var(--cream); }
+
+    /* REVIEWS */
+    .reviews-bar { display: flex; align-items: center; gap: 48px; padding: 40px 0; border-bottom: 1px solid var(--border-light); margin-bottom: 48px; }
+    .reviews-bar-stat-num { font-family: var(--font-serif); font-size: 44px; color: var(--ink); line-height: 1; }
+    .reviews-bar-stat-label { font-family: var(--font-sans); font-size: 12px; color: var(--ink-muted); font-weight: 500; margin-top: 4px; }
+    .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .review-card { background: var(--white); border-radius: var(--radius); padding: 32px 28px; border: 1px solid var(--border-light); display: flex; flex-direction: column; transition: all 0.3s; }
+    .review-card:hover { border-color: var(--terracotta); }
+    .review-stars { color: var(--terracotta); font-size: 14px; letter-spacing: 3px; margin-bottom: 16px; }
+    .review-quote { font-size: 14px; line-height: 1.85; color: var(--ink-soft); flex: 1; margin-bottom: 20px; }
+    .review-footer { display: flex; align-items: center; gap: 10px; padding-top: 16px; border-top: 1px solid var(--border-light); }
+    .review-avatar { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; color: var(--cream); }
+    .review-avatar--inflearn { background: var(--forest); }
+    .review-avatar--kyobo { background: var(--terracotta); }
+    .review-author { font-family: var(--font-sans); font-size: 11px; color: var(--ink-muted); font-weight: 500; }
+    .review-source { font-family: var(--font-mono); font-size: 10px; color: var(--terracotta); }
+
+    /* YOUTUBE */
+    .yt-block { display: grid; grid-template-columns: auto 1fr auto; gap: 40px; align-items: center; padding: 48px 44px; background: rgba(255,252,247,0.06); border: 1px solid rgba(255,252,247,0.1); border-radius: var(--radius); }
+    .yt-icon-box { width: 72px; height: 72px; background: #FF0000; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; font-size: 28px; color: white; flex-shrink: 0; }
+    .yt-text h3 { font-family: var(--font-sans); font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+    .yt-text p { font-size: 14px; color: rgba(255,252,247,0.6); line-height: 1.7; }
+    .yt-link { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-sans); font-size: 13px; font-weight: 600; color: var(--cream); padding: 12px 28px; border-radius: 100px; background: #FF0000; transition: all 0.3s; white-space: nowrap; }
+    .yt-link:hover { background: #CC0000; transform: translateY(-1px); }
+    .yt-sub { font-family: var(--font-serif); font-size: 28px; color: #60A5FA; text-align: center; }
+    .yt-sub-label { font-family: var(--font-sans); font-size: 10px; color: rgba(255,252,247,0.5); text-align: center; margin-top: 4px; }
+
+    /* ABOUT */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
+    .about-text { font-size: 15px; color: var(--ink-soft); line-height: 2; }
+    .about-text strong { color: var(--ink); font-weight: 600; }
+    .about-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
+    .about-badge { font-family: var(--font-sans); font-size: 12px; font-weight: 500; padding: 7px 16px; border-radius: 100px; border: 1px solid var(--border); color: var(--ink-soft); }
+    .timeline { position: relative; padding-left: 28px; border-left: 2px solid var(--border); }
+    .tl-item { position: relative; padding-bottom: 28px; }
+    .tl-item:last-child { padding-bottom: 0; }
+    .tl-item::before { content: ''; position: absolute; left: -33px; top: 5px; width: 10px; height: 10px; border-radius: 50%; background: var(--sand); border: 2.5px solid var(--terracotta); }
+    .tl-year { font-family: var(--font-mono); font-size: 11px; color: var(--terracotta); font-weight: 500; margin-bottom: 2px; }
+    .tl-title { font-family: var(--font-sans); font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+    .tl-desc { font-size: 13px; color: var(--ink-muted); }
+
+    /* CONTACT */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
+    .contact-heading { font-family: var(--font-serif); font-size: clamp(26px, 3vw, 38px); line-height: 1.25; margin-bottom: 20px; color: var(--cream); }
+    .contact-desc { font-size: 14px; color: rgba(255,252,247,0.6); line-height: 1.8; margin-bottom: 36px; }
+    .contact-channels { display: flex; flex-direction: column; gap: 16px; }
+    .contact-ch { display: flex; align-items: center; gap: 16px; padding: 18px 20px; border-radius: var(--radius-sm); background: rgba(255,252,247,0.05); border: 1px solid rgba(255,252,247,0.08); transition: border-color 0.3s; }
+    .contact-ch:hover { border-color: var(--terracotta); }
+    .contact-ch-icon { width: 40px; height: 40px; border-radius: var(--radius-sm); background: rgba(255,252,247,0.08); display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+    .contact-ch-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: rgba(255,252,247,0.4); }
+    .contact-ch-value { font-family: var(--font-sans); font-size: 14px; color: var(--cream); margin-top: 2px; }
+    .form-row { margin-bottom: 18px; }
+    .form-label { display: block; font-family: var(--font-sans); font-size: 12px; font-weight: 500; color: rgba(255,252,247,0.5); margin-bottom: 6px; }
+    .form-input { width: 100%; background: rgba(255,252,247,0.06); border: 1px solid rgba(255,252,247,0.12); border-radius: var(--radius-sm); color: var(--cream); padding: 13px 16px; font-family: var(--font-kr); font-size: 14px; outline: none; transition: border-color 0.3s; }
+    .form-input:focus { border-color: var(--terracotta); }
+    .form-input--area { height: 120px; resize: vertical; }
+    .btn-send { font-family: var(--font-sans); font-size: 14px; font-weight: 600; background: var(--terracotta); color: var(--cream); border: none; padding: 14px 36px; border-radius: 100px; cursor: pointer; transition: all 0.3s; margin-top: 4px; }
+    .btn-send:hover { background: var(--terracotta-light); }
+
+    /* FOOTER */
+    .site-footer { padding: 28px 0; text-align: center; font-family: var(--font-sans); font-size: 12px; color: var(--ink-faint); border-top: 1px solid var(--border); }
+
+    /* REVEAL */
+    .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1); }
+    .reveal.vis { opacity: 1; transform: translateY(0); }
+    .rd1 { transition-delay: .08s; } .rd2 { transition-delay: .16s; } .rd3 { transition-delay: .24s; }
+
+    /* RESPONSIVE */
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-left { padding: 140px 32px 60px; }
+      .hero-left-inner { max-width: 100%; margin-left: 0; padding-left: 0; }
+      .hero-right { padding: 40px 32px 60px; }
+      .hero-right-inner { max-width: 100%; padding-right: 0; }
+      .expertise-grid { grid-template-columns: 1fr; }
+      .courses-grid { grid-template-columns: 1fr 1fr; }
+      .reviews-grid { grid-template-columns: 1fr 1fr; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+      .yt-block { grid-template-columns: 1fr; text-align: center; }
+      .yt-icon-box { margin: 0 auto; }
+    }
+    @media (max-width: 640px) {
+      .topbar-nav, .topbar-cta { display: none; }
+      .hero-stats { grid-template-columns: 1fr 1fr; gap: 12px; }
+      .courses-grid, .reviews-grid { grid-template-columns: 1fr; }
+      .reviews-bar { flex-wrap: wrap; gap: 24px; }
+      .section { padding: 72px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a href="#" class="topbar-brand">은종쌤<span>.</span></a>
+      <ul class="topbar-nav">
+        <li><a href="#expertise">전문 영역</a></li>
+        <li><a href="#courses">강의</a></li>
+        <li><a href="#reviews">수강평</a></li>
+        <li><a href="#about">소개</a></li>
+        <li><a href="#contact">문의</a></li>
+      </ul>
+      <button class="topbar-cta" onclick="location.href='#contact'">강의 문의</button>
+    </div>
+  </header>
+
+  <section class="hero" id="hero">
+    <div class="hero-left">
+      <div class="hero-left-inner">
+        <p class="hero-eyebrow reveal">IT Instructor · Author</p>
+        <h1 class="hero-heading reveal rd1">박은종<em>,</em><br/><em>프로그래밍</em>과<br/><em>AI</em> 교육.</h1>
+        <p class="hero-body reveal rd2">
+          전공 비전공자 모두를 위한<br/>
+          <strong>프로그래밍과 AI 교육</strong>을 합니다.<br/>
+          「Do it! 자바 프로그래밍 입문」 저자.<br/>
+          개발 실무 10년, <strong>강의 15년+</strong>.<br/>
+          <strong>YouTube 1.8K</strong> IT 전문가 인터뷰 채널 운영.
+        </p>
+        <div class="hero-actions reveal rd3">
+          <button class="btn-hero btn-hero-primary" onclick="location.href='#courses'">강의 살펴보기</button>
+          <button class="btn-hero btn-hero-outline" onclick="location.href='#contact'">문의하기</button>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-right-inner">
+        <div class="hero-stats reveal rd1">
+          <div class="hero-stat"><div class="hero-stat-number">25+</div><div class="hero-stat-label">IT 업계 경력 (년)</div></div>
+          <div class="hero-stat"><div class="hero-stat-number">20K+</div><div class="hero-stat-label">온라인 수강생</div></div>
+          <div class="hero-stat"><div class="hero-stat-number">30K+</div><div class="hero-stat-label">저서 판매 부수</div></div>
+          <div class="hero-stat"><div class="hero-stat-number">4.8</div><div class="hero-stat-label">인프런 평균 평점</div></div>
+        </div>
+        <div class="hero-badges reveal rd2">
+          <span class="hero-badge">📖 Do it! 자바 저자</span>
+          <span class="hero-badge">🎓 서울대 석사</span>
+          <span class="hero-badge">🏫 NHN NEXT 교수</span>
+          <span class="hero-badge">▶ YouTube 1.8K</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--cream" id="expertise">
+    <div class="wrap">
+      <div class="section-header reveal">
+        <p class="section-eyebrow">Expertise</p>
+        <h2 class="section-heading">전문 영역</h2>
+        <p class="section-desc">실무와 교육 현장을 모두 아우르는 IT 강의 전문가입니다</p>
+      </div>
+      <div class="expertise-grid">
+        <div class="exp-card reveal"><div class="exp-icon">☕</div><h3 class="exp-name">자바 프로그래밍</h3><p class="exp-desc">입문부터 객체지향, 디자인 패턴까지. 비전공자 눈높이에 맞춘 체계적인 자바 교육.</p><div class="exp-tags"><span class="exp-tag">Java</span><span class="exp-tag">OOP</span><span class="exp-tag">디자인 패턴</span><span class="exp-tag">자료구조</span><span class="exp-tag">알고리즘</span></div></div>
+        <div class="exp-card reveal rd1"><div class="exp-icon">🌐</div><h3 class="exp-name">웹 & 시스템 개발</h3><p class="exp-desc">JSP/Servlet 기반 웹 개발, C/C++ 시스템 프로그래밍, 네트워크 및 리눅스 교육.</p><div class="exp-tags"><span class="exp-tag">JSP/Servlet</span><span class="exp-tag">C/C++</span><span class="exp-tag">Network</span><span class="exp-tag">Linux</span></div></div>
+        <div class="exp-card reveal rd2"><div class="exp-icon">📐</div><h3 class="exp-name">커리큘럼 설계</h3><p class="exp-desc">비전공자부터 현직 개발자까지 대상별 맞춤 커리큘럼 설계 및 교재 집필.</p><div class="exp-tags"><span class="exp-tag">비전공자 교육</span><span class="exp-tag">Do it! 시리즈</span><span class="exp-tag">온·오프라인</span></div></div>
+        <div class="exp-card reveal rd3"><div class="exp-icon">🤖</div><h3 class="exp-name">AI · 머신러닝</h3><p class="exp-desc">서울대 AI·최적화 연구 기반. Python, PyTorch, LLM/RAG 등 최신 AI 교육.</p><div class="exp-tags"><span class="exp-tag">Python</span><span class="exp-tag">PyTorch</span><span class="exp-tag">LLM/RAG</span><span class="exp-tag">최적화</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="courses">
+    <div class="wrap">
+      <div class="section-header reveal"><p class="section-eyebrow">Courses &amp; Books</p><h2 class="section-heading">강의 &amp; 저서</h2></div>
+      <div class="courses-tabs reveal rd1">
+        <button class="tab-btn active" data-f="all">전체</button>
+        <button class="tab-btn" data-f="book">저서</button>
+        <button class="tab-btn" data-f="online">온라인 강의</button>
+        <button class="tab-btn" data-f="offline">오프라인 강의</button>
+      </div>
+      <div class="courses-grid">
+        <div class="course-card reveal" data-cat="book"><p class="course-type">이지스퍼블리싱 · 저서</p><h3 class="course-title">Do it! 자바 프로그래밍 입문</h3><p class="course-desc">135개 그림 · 240개 예제로 배우는 자바 입문서. 30,000부+ 판매.</p><span class="course-badge">저자</span></div>
+        <div class="course-card reveal rd1" data-cat="online"><p class="course-type">인프런 · 온라인 강의</p><h3 class="course-title">자바 기초부터 마스터하기 — Part 1 (기초편)</h3><p class="course-desc">프로그래밍 입문부터 객체 지향까지. 수강생 20,000+, 평점 4.8.</p><span class="course-badge">강사</span></div>
+        <div class="course-card reveal rd2" data-cat="online"><p class="course-type">인프런 · 온라인 강의</p><h3 class="course-title">자바 기초부터 마스터하기 — Part 2 (마스터편)</h3><p class="course-desc">JDK 클래스 활용, 자료구조·알고리즘, 입출력·소켓 프로그래밍.</p><span class="course-badge">강사</span></div>
+        <div class="course-card reveal" data-cat="online"><p class="course-type">인프런 · 온라인 강의</p><h3 class="course-title">은종쌤과 자바로 디자인 패턴 쉽게 시작하기</h3><p class="course-desc">실무에서 바로 쓰는 GoF 디자인 패턴을 실전 예제 중심으로.</p><span class="course-badge">강사</span></div>
+        <div class="course-card reveal rd1" data-cat="offline"><p class="course-type">NHN NEXT · 겸직 교수</p><h3 class="course-title">자바 프로그래밍 & 프로그래밍 연습</h3><p class="course-desc">NHN NEXT에서 겸직 교수로 자바 프로그래밍 강의 진행.</p><span class="course-badge">교수</span></div>
+        <div class="course-card reveal rd2" data-cat="offline"><p class="course-type">국민대 · 경희대 · 강사</p><h3 class="course-title">비전공자 대상 프로그래밍 교육</h3><p class="course-desc">문과생과 비전공자 대상 프로그래밍 입문 교육 다년간 진행.</p><span class="course-badge">강사</span></div>
+        <div class="course-card reveal" data-cat="offline"><p class="course-type">이노베이션아카데미 · 멘토</p><h3 class="course-title">42서울 멘토</h3><p class="course-desc">동료 학습 기반 소프트웨어 교육 혁신 프로그램 42서울에서 멘토링.</p><span class="course-badge">멘토</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--cream" id="reviews">
+    <div class="wrap">
+      <div class="section-header reveal"><p class="section-eyebrow">Reviews</p><h2 class="section-heading">수강평 &amp; 독자 리뷰</h2></div>
+      <div class="reviews-bar reveal rd1">
+        <div><div class="reviews-bar-stat-num">4.8</div><div class="reviews-bar-stat-label">인프런 평균 평점</div></div>
+        <div><div class="reviews-bar-stat-num">314+</div><div class="reviews-bar-stat-label">인프런 수강평</div></div>
+        <div><div class="reviews-bar-stat-num">30K+</div><div class="reviews-bar-stat-label">저서 판매</div></div>
+      </div>
+      <div class="reviews-grid">
+        <div class="review-card reveal"><div class="review-stars">★★★★★</div><p class="review-quote">기초부터 차근차근 자세히 설명해주시고 자바 강의 중 제일 이해가 잘 되는 최고의 강의입니다. 다들 자바는 이 강의 들으세요!</p><div class="review-footer"><div class="review-avatar review-avatar--inflearn">수</div><div><p class="review-author">인프런 수강생</p><p class="review-source">자바 기초 마스터하기 Part 1</p></div></div></div>
+        <div class="review-card reveal rd1"><div class="review-stars">★★★★★</div><p class="review-quote">국비 듣고 있는데, 제 스승님은 여기 계십니다. 목소리도 강의도 너무 좋고요. 인프런 짱.. 은종쌤 짱..</p><div class="review-footer"><div class="review-avatar review-avatar--inflearn">국</div><div><p class="review-author">인프런 수강생</p><p class="review-source">Do it! 자바 프로그래밍 입문</p></div></div></div>
+        <div class="review-card reveal rd2"><div class="review-stars">★★★★★</div><p class="review-quote">글과 그림을 균형 있게 배치하고 주제마다 실습 코드가 있어 이해와 습득이 쉽습니다. 초보자도 바로 이해할 수 있어요.</p><div class="review-footer"><div class="review-avatar review-avatar--kyobo">ji</div><div><p class="review-author">ji**e7530</p><p class="review-source">교보문고</p></div></div></div>
+        <div class="review-card reveal"><div class="review-stars">★★★★★</div><p class="review-quote">국비지원교육으로 자바를 처음 접했는데, 그 강의에 쓴 돈을 이 무료 강의 강사님께 드리고 싶습니다, 정말.</p><div class="review-footer"><div class="review-avatar review-avatar--inflearn">자</div><div><p class="review-author">인프런 수강생</p><p class="review-source">Do it! 자바 프로그래밍 입문</p></div></div></div>
+        <div class="review-card reveal rd1"><div class="review-stars">★★★★★</div><p class="review-quote">다른 자바 책들이 대충 넘어간 개념을 쉽고 명확하게 설명합니다. 소장 가치가 높은 책이라고 자신할 수 있습니다.</p><div class="review-footer"><div class="review-avatar review-avatar--kyobo">추</div><div><p class="review-author">추천 독자</p><p class="review-source">교보문고</p></div></div></div>
+        <div class="review-card reveal rd2"><div class="review-stars">★★★★★</div><p class="review-quote">자바 입문 및 기존 개발자분들도 기본기를 다시 잡는 데 최고의 강의라고 생각합니다. 추천할 의향 100%!</p><div class="review-footer"><div class="review-avatar review-avatar--inflearn">개</div><div><p class="review-author">인프런 수강생</p><p class="review-source">자바 기초 마스터하기 Part 1</p></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ink" id="youtube">
+    <div class="wrap">
+      <div class="section-header reveal"><p class="section-eyebrow" style="color:#60A5FA;">YouTube Channel</p><h2 class="section-heading">IT 전문가 인터뷰</h2><p class="section-desc">업계 현직 IT 전문가들과의 심층 인터뷰로 개발 트렌드, 커리어, 기술 인사이트를 나눕니다.</p></div>
+      <div class="yt-block reveal rd1">
+        <div class="yt-icon-box">▶</div>
+        <div class="yt-text"><h3>@silverbellpark</h3><p>IT 전문가들의 생생한 현장 이야기. 개발자 커리어, 기술 트렌드, 업계 인사이트를 담았습니다.</p></div>
+        <div><div class="yt-sub">1,839</div><div class="yt-sub-label">구독자</div><a href="https://www.youtube.com/@silverbellpark" target="_blank" class="yt-link" style="margin-top:16px;">채널 바로가기 →</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="wrap">
+      <div class="section-header reveal"><p class="section-eyebrow">About</p><h2 class="section-heading">소개</h2></div>
+      <div class="about-grid">
+        <div class="reveal">
+          <p class="about-text"><strong>동국대학교</strong> 컴퓨터공학 학사, <strong>서울대학교 대학원 최적화 연구실(AI 분야)</strong> 석사 학위를 받았습니다.<br/><br/>10년은 개발자로 자바, C, C++ 등 다수의 프로젝트를 진행했고, 이후 15년 이상 비트컴퓨터, T아카데미, 대학, NHN NEXT, 42서울에서 강의와 멘토링을 이어왔습니다.<br/><br/>실무에서 필요한 내용을 잘 알고, <strong>초보자의 마음까지</strong> 잘 아는 강사가 되는 것이 목표입니다.</p>
+          <div class="about-badges"><span class="about-badge">📖 Do it! 자바 저자</span><span class="about-badge">🎓 서울대 AI·최적화 석사</span><span class="about-badge">🏫 NHN NEXT 교수</span><span class="about-badge">🚀 42서울 멘토</span><span class="about-badge">🎬 인프런 강사</span><span class="about-badge">▶ YouTube 1.8K 구독</span></div>
+        </div>
+        <div class="timeline reveal rd1">
+          <div class="tl-item"><p class="tl-year">2018 –</p><p class="tl-title">이노베이션아카데미(42서울) 멘토</p><p class="tl-desc">동료 학습 기반 소프트웨어 교육 멘토링</p></div>
+          <div class="tl-item"><p class="tl-year">2018</p><p class="tl-title">「Do it! 자바 프로그래밍 입문」 출간</p><p class="tl-desc">이지스퍼블리싱 · 30,000부+ 판매</p></div>
+          <div class="tl-item"><p class="tl-year">2015 – 2018</p><p class="tl-title">NHN NEXT 겸직 교수</p><p class="tl-desc">자바 프로그래밍 & 프로그래밍 연습 강의</p></div>
+          <div class="tl-item"><p class="tl-year">2010 –</p><p class="tl-title">대학 강의 · 교육기관 출강</p><p class="tl-desc">국민대, 경희대, 비트컴퓨터, T아카데미</p></div>
+          <div class="tl-item"><p class="tl-year">2000 – 2010</p><p class="tl-title">소프트웨어 개발자</p><p class="tl-desc">Java, C, C++ 다수 프로젝트 수행</p></div>
+          <div class="tl-item"><p class="tl-year">석사</p><p class="tl-title">컴퓨터공학 석사 (AI · 최적화)</p><p class="tl-desc">서울대학교 대학원 최적화 연구실</p></div>
+          <div class="tl-item"><p class="tl-year">학사</p><p class="tl-title">컴퓨터공학 학사</p><p class="tl-desc">동국대학교</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ink" id="contact">
+    <div class="wrap">
+      <div class="contact-grid">
+        <div class="reveal">
+          <p class="section-eyebrow" style="color:var(--terracotta-light);">Contact</p>
+          <h2 class="contact-heading">강의 · 교육 · 멘토링<br/>문의를 환영합니다</h2>
+          <p class="contact-desc">기업 교육, 대학 강의, 온라인 콘텐츠 제작, 커리큘럼 자문 등 편하게 연락 주세요.</p>
+          <div class="contact-channels">
+            <a href="mailto:eunjong.park@gmail.com" class="contact-ch"><div class="contact-ch-icon">✉</div><div><p class="contact-ch-label">이메일</p><p class="contact-ch-value">eunjong.park@gmail.com</p></div></a>
+            <a href="https://www.inflearn.com/users/@eunjong-park" target="_blank" class="contact-ch"><div class="contact-ch-icon">🎬</div><div><p class="contact-ch-label">인프런</p><p class="contact-ch-value">은종쌤 강의 페이지</p></div></a>
+            <a href="https://www.youtube.com/@silverbellpark" target="_blank" class="contact-ch"><div class="contact-ch-icon">▶</div><div><p class="contact-ch-label">YouTube</p><p class="contact-ch-value">IT 전문가 인터뷰 채널 · 구독자 1,839</p></div></a>
+          </div>
+        </div>
+        <div class="reveal rd2">
+          <div class="form-row"><label class="form-label">이름 / 기관명</label><input type="text" class="form-input" placeholder="홍길동 / ○○기업" /></div>
+          <div class="form-row"><label class="form-label">이메일</label><input type="email" class="form-input" placeholder="you@company.com" /></div>
+          <div class="form-row"><label class="form-label">문의 내용</label><textarea class="form-input form-input--area" placeholder="강의 주제, 기간, 대상 등을 알려주세요."></textarea></div>
+          <button class="btn-send">문의 보내기 →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer"><div class="wrap">© 2026 박은종 — 초보자의 마음을 아는 IT 강사</div></footer>
+
+  <script>
+    const tb=document.getElementById('topbar');
+    window.addEventListener('scroll',()=>tb.classList.toggle('scrolled',scrollY>50));
+    const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');});},{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
+    document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+    document.querySelectorAll('.tab-btn').forEach(btn=>{btn.addEventListener('click',()=>{document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');const f=btn.dataset.f;document.querySelectorAll('.course-card').forEach(c=>{const s=f==='all'||c.dataset.cat===f;c.style.transition='opacity .3s,transform .3s';if(s){c.style.opacity='1';c.style.transform='';c.style.display='';}else{c.style.opacity='0';c.style.transform='scale(.97)';setTimeout(()=>c.style.display='none',300);}});});});
+  </script>
+</body>
+</html>
